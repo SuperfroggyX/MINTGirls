@@ -7,111 +7,68 @@
    MINT für Mädchen | LED-Zauberwerkstatt
   </title>
   <style>
-   * {
-    box-sizing:border-box}
-body {
-    margin:0;
-    background:#e5ff00;
-    color:#193d65;
-    font-family:Arial,Helvetica,sans-serif}
-header {
-    background:#72e5d5;
-    padding:22px 20px;
-    border-bottom:4px solid #193d65}
-header strong {
-    font-size:clamp(24px,5vw,40px);
-    letter-spacing:-1px}
-header span {
-    display:block;
-    margin-top:5px;
-    font-weight:bold}
-main {
-    max-width:760px;
-    margin:auto;
-    padding:24px 16px 36px}
-.poster {
-    display:block;
-    width:100%;
-    height:auto;
-    border:3px solid #193d65;
-    box-shadow:8px 8px 0 #72e5d5}
-.contact {
-    margin-top:28px;
-    border:3px solid #193d65;
-    background:#72e5d5;
-    padding:22px;
-    text-align:center}
-h1 {
-    font-size:clamp(25px,5vw,38px);
-    margin:0 0 12px}
-p {
-    line-height:1.5;
-    font-weight:bold}
- .deadline {
-    display:block;
-    background:#f50983;
-    color:#fff;
-    padding:10px;
-    margin-top:10px}
-.button {
-    display:block;
-    background:#e5ff00;
-    color:#193d65;
-    border:3px solid #193d65;
-    box-shadow:5px 5px 0 #193d65;
-    padding:18px 10px;
-    text-decoration:none;
-    font-weight:900;
-    font-size:clamp(20px,5vw,30px);
-    margin:20px 0}
-.email {
-    color:#193d65;
-    font-weight:bold;
-    overflow-wrap:anywhere}
-.button:focus-visible,.email:focus-visible {
-    outline:4px solid white;
-    outline-offset:3px}
-footer {
-    text-align:center;
-    padding:20px;
-    background:#193d65;
-    color:#e5ff00;
-    font-weight:bold}
-header {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:16px}
-header .school-logo {
-    width:clamp(65px,13vw,105px);
-    height:auto;
-    flex-shrink:0}
-header .heading {
-    min-width:0}
-header strong {
-    font-size:clamp(20px,4.5vw,40px)}
-header span {
-    font-size:clamp(12px,2.8vw,16px)}
+    /* Farbpalette – an das Schullogo angelehnt */
+    :root {
+        --blau: #193d65;
+        --dunkelblau: #102b4e;
+        --hellblau: #e7eff7;
+        --weiss: #ffffff;
+        --gold: #d4a32b;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        background: var(--hellblau);
+        color: var(--blau);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 22px 20px;
+        background-color: var(--weiss);
+        border-bottom: 4px solid var(--blau);
+    }
+    header .school-logo { width: clamp(65px, 13vw, 105px); height: auto; flex-shrink: 0; }
+    header .heading { min-width: 0; }
+    header strong { font-size: clamp(20px, 4.5vw, 40px); }
+    header span { display: block; margin-top: 5px; font-weight: bold; font-size: clamp(12px, 2.8vw, 16px); }
+    main { max-width: 760px; margin: auto; padding: 30px 20px 36px; }
+    .poster-frame { position: relative; }
+    .poster { display: block; width: 100%; height: auto; border: 3px solid var(--blau); box-shadow: 0 0 22px #d4a32b99; }
+    .contact { margin-top: 28px; border: 2px solid var(--blau); background-color: var(--weiss); padding: 22px; text-align: center; }
+    h1 { font-size: clamp(25px, 5vw, 38px); margin: 0 0 12px; }
+    p { line-height: 1.5; font-weight: bold; }
+    .deadline { display: block; background: var(--hellblau); color: var(--dunkelblau); padding: 10px; margin-top: 10px; }
+    .button { display: block; background: var(--blau); color: white; border: 2px solid var(--gold); box-shadow: 0 4px 12px #193d6533; padding: 18px 10px; text-decoration: none; font-weight: 900; font-size: clamp(20px, 5vw, 30px); margin: 20px 0; }
+    .email { color: var(--blau); font-weight: bold; overflow-wrap: anywhere; }
+    .button:focus-visible, .email:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    footer { text-align: center; padding: 20px; background-color: var(--dunkelblau); color: white; font-weight: bold; }
 
-/* Goldglitter: dezente Lichtpunkte auf den Farbflächen, nicht auf dem Plakat */
-header, .contact, footer {
-    background-image: radial-gradient(circle at 12% 20%, #fff4b0 0 1px, transparent 2px),
-        radial-gradient(circle at 72% 65%, #d4a32b 0 1px, transparent 2px),
-        radial-gradient(circle at 45% 85%, #ffe18a 0 1.5px, transparent 3px);
-    background-size: 47px 53px, 71px 67px, 103px 89px;
-}
-/* Kleine goldene Sterne neben dem Plakat */
-.poster-frame { position: relative; }
-.poster-frame::before, .poster-frame::after {
-    content: "✦";
-    position: absolute;
-    color: #ffe39a;
-    text-shadow: 0 0 3px #a46c00, 0 0 10px #fff4b0;
-    font-size: 32px;
-    pointer-events: none;
-}
-.poster-frame::before { top: -15px; left: -9px; }
-.poster-frame::after { bottom: -15px; right: -9px; }
+    /* Goldglitter – statisch, ohne externe Dateien */
+    body, header, footer, .contact {
+        background-image:
+            radial-gradient(circle at 13% 23%, #fff3ba 0 1px, #d4a32b 1.5px, transparent 3px),
+            radial-gradient(circle at 72% 65%, #b78317 0 1px, transparent 2px),
+            radial-gradient(circle at 42% 83%, #e9bf53 0 1.5px, transparent 3px),
+            radial-gradient(circle at 85% 15%, #f8d477 0 1px, transparent 2px),
+            radial-gradient(circle at 25% 71%, #fff4c1 0 2px, #c99524 2.5px, transparent 5px),
+            radial-gradient(circle at 55% 35%, #d4a32b 0 0.8px, transparent 1.6px);
+        background-size: 37px 43px, 53px 47px, 71px 83px, 29px 59px, 137px 113px, 41px 31px;
+    }
+    /* Ruhige Textflächen für gute Lesbarkeit */
+    header .heading, .contact h1, .contact p, .email { background-color: #ffffffed; }
+    footer { text-shadow: 0 1px 4px #102b4e, 0 0 6px #102b4e; }
+    /* Leuchtende Sterne am Plakatrand */
+    .sparkle { position: absolute; pointer-events: none; color: #fff0b0; text-shadow: 0 0 2px #9c6910, 0 0 7px #d4a32b, 0 0 14px #ffdb67; font-size: 38px; line-height: 1; }
+    .s1 { top: -17px; left: -12px; }
+    .s2 { top: 7%; right: -14px; font-size: 29px; }
+    .s3 { top: 34%; left: -15px; font-size: 25px; }
+    .s4 { top: 63%; right: -14px; }
+    .s5 { bottom: 8%; left: -12px; font-size: 27px; }
+    .s6 { bottom: -17px; right: -12px; }
   </style>
  </head>
  <body>
@@ -131,6 +88,12 @@ header, .contact, footer {
    <!-- Veranstaltungsplakat -->
    <div class="poster-frame">
     <img alt="LED-Zauberwerkstatt am 11. Dezember 2026, 15 bis 17 Uhr. Anmeldung bis 6. Dezember 2026." class="poster" src="plakat.jpg"/>
+    <span class="sparkle s1" aria-hidden="true">✦</span>
+    <span class="sparkle s2" aria-hidden="true">✦</span>
+    <span class="sparkle s3" aria-hidden="true">✦</span>
+    <span class="sparkle s4" aria-hidden="true">✦</span>
+    <span class="sparkle s5" aria-hidden="true">✦</span>
+    <span class="sparkle s6" aria-hidden="true">✦</span>
    </div>
    <!-- Anmeldung und Kontakt -->
    <section class="contact">
